@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plataforma de Tutorías entre Pares</title>
+  <style>
+    body {font-family: system-ui, sans-serif; max-width: 640px; margin: 24px auto; padding: 0 16px; line-height: 1.5;}
+
+    .caja {border: 1px solid #ccc; padding: 16px; margin-top: 16px;}
+
+    .campo {margin-bottom: 10px;}
+
+    .campo label {display: block; margin-bottom: 4px;}
+    
+    .salida {font-family: monospace; background: #f6f6f6; padding: 12px; margin-top: 12px; border: 1px solid #ddd;}
+
+  </style>
+</head>
+<body>
+  <section id="body">
+    <h2>Plataforma de Tutorías entre Pares</h2>
+    <button id="body_btNuevaSesion">Nueva Sesión</button>
+    <div class="salida">
+      <div id="body_lblSesiones"></div>
+      <hr/>
+      <div>Total retenido en comisiones por la app: <span id="body_lblTotalComisiones">$0.00</span></div>
+      <div>Sesión con mayor ganancia para el tutor: <span id="body_lblMayorGanancia">-</span></div>
+    </div>
+  </section>
+
+  <section id="sesion" class="caja" hidden>
+    <h3>Registrar Sesión</h3>
+    <div class="campo">
+      <label for="sesion_inCodigo">Código:</label>
+      <input type="text" id="sesion_inCodigo" placeholder="T05" />
+    </div>
+    <div class="campo">
+      <label for="sesion_inMateria">Materia:</label>
+      <input type="text" id="sesion_inMateria" placeholder="Matemática I" />
+    </div>
+    <div class="campo">
+      <label for="sesion_inHoras">Horas:</label>
+      <input type="number" step="0.5" min="0.5" id="sesion_inHoras" placeholder="2" />
+    </div>
+    <div class="campo">
+      <label for="sesion_inTipo">Modalidad:</label>
+      <select id="sesion_inTipo">
+        <option value="Individual">Tutoría Individual 1 a 1</option>
+        <option value="Grupal">Taller Grupal de Repaso</option>
+      </select>
+    </div>
+    <div id="sesion_grpIndividual" class="campo">
+      <label><input type="checkbox" id="sesion_inUrgencia" />
+        Urgencia pre-parcial (&lt; 12h, +25%)
+      </label>
+    </div>
+    <div id="sesion_grpGrupal" hidden>
+      <div class="campo">
+        <label for="sesion_inAsistentes">Asistentes (mínimo 2):</label>
+        <input type="number" min="2" id="sesion_inAsistentes" value="2" />
+      </div>
+      <div class="campo">
+        <label>
+          <input type="checkbox" id="sesion_inGuiaPdf" />
+          Comparte guía PDF (+$1.50 por estudiante)
+        </label>
+      </div>
+    </div>
+    <div>
+      <button id="sesion_btCancelar">Cancelar</button>
+      <button id="sesion_btAceptar">Aceptar</button>
+    </div>
+  </section>
+
+  <script type="module">
+    import cPlataforma from "./dist/controllers/cPlataforma.js";
+    import cSesion from "./dist/controllers/cSesion.js";
+    import vPlataformaPlain from "./dist/views/vPlataformaPlain.js";
+    import vSesionPlain from "./dist/views/vSesionPlain.js";
+
+    const vistaPlataforma = new vPlataformaPlain(); const vistaSesion = new vSesionPlain();
+
+    const controladorSesion = new cSesion(vistaSesion); const controladorPlataforma = new cPlataforma(vistaPlataforma, controladorSesion);
+    controladorPlataforma.iniciar();
+  </script>
+</body>
+</html>
